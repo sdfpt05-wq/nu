@@ -1,0 +1,17 @@
+[Unit]
+Description=nu_device_manager
+Documentation=https://dev.azure.com/novekio/novek-cloud/_git/nu_device_manager
+After=network.target network-online.target
+Requires=network-online.target
+
+[Service]
+User=nu_device_manager
+Group=nu_device_manager
+WorkingDirectory=/home/sa/go/src/azure.com/novek/nu_device_manager
+ExecStart=/home/sa/go/src/azure.com/novek/nu_device_manager/nu_device_manager serve
+LimitNOFILE=1048576
+LimitNPROC=2048
+AmbientCapabilities=CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target
